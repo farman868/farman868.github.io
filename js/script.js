@@ -13,127 +13,126 @@
    -------------------------------------------------------------------------- */
 const PROJECTS = [
   {
-    id: "unified-home-soc-devsecops",
-    title: "Unified Home SOC & Automated DevSecOps Lab",
-    context: "Self-Hosted Virtualized Lab",
-    badgeType: "badge-accent",
+    id: "enterprise-mfa",
+    title: "Enterprise Multi-Factor Authentication (MFA) & IAM Architecture",
+    context: "Internship Project • Spinnaker Analytics LLC",
+    badgeType: "badge-teal",
     year: "2026",
-    categories: ["soc", "devsecops"],
-    domainsLabel: "SOC / SIEM • Network Security • DevSecOps",
+    categories: ["iam", "devsecops", "soc"],
+    domainsLabel: "IAM • Secure-by-Design Auth • CI/CD Verification",
     summary:
-      "Multi-VM virtualised SOC lab in VMware Workstation Pro combining pfSense 2.9.0, Wazuh SIEM, Windows Sysmon, NetAlertX, Grafana dashboards, and automated SAST/SCA/secret scanning.",
+      "Risk-tiered enterprise MFA system using least-privilege OpenLDAP, Keycloak 26.0.7 (OIDC/PKCE S256), custom Java SPI, Python FastAPI OTP bridge (HMAC-hashed OTPs), WebAuthn/FIDO2, OpenVPN/FreeRADIUS, and Wazuh SIEM (18/18 CI checks passed).",
     techTags: [
-      "VMware Workstation Pro",
-      "pfSense 2.9.0",
-      "Wazuh SIEM",
-      "Windows Sysmon",
-      "Grafana",
-      "NetAlertX",
-      "Kali Linux & Hydra",
-      "SonarQube",
-      "Semgrep",
-      "Bandit",
-      "Gitleaks",
-      "OWASP Dependency-Check"
+      "Keycloak 26.0.7",
+      "OpenLDAP",
+      "WebAuthn / FIDO2",
+      "TOTP & Backup Codes",
+      "Java SPI & Python FastAPI",
+      "OpenVPN & FreeRADIUS",
+      "Wazuh SIEM 4.9",
+      "GitHub Actions CI/CD"
     ],
     challenge:
-      "Build a self-hosted virtual lab that models a monitored enterprise network—combining network segmentation, centralised endpoint/SIEM logging, AI-assisted alert summarisation, and automated application security scanning in one environment.",
+      "Modernise a simulated enterprise's legacy single-factor authentication baseline (5 critical gaps identified across LDAP binds, missing lockout, and unmonitored logins) into a risk-tiered, accessible, SIEM-monitored MFA architecture mapped to GDPR and HIPAA.",
     environment:
-      "Multi-VM lab hosted in VMware Workstation Pro with Ubuntu Server, Windows 10, Kali Linux, and pfSense 2.9.0 virtual machines isolated on custom virtual subnets.",
+      "Self-contained Docker Compose lab (also executed end-to-end in GitHub Actions CI) running OpenLDAP, Keycloak 26.0.7, PostgreSQL, custom Java SPI (mfa-bridge-authenticator), Python FastAPI OTP bridge, Mailpit, mock SMS gateway, corp-portal/hr-portal OIDC apps, OpenVPN 2.6 + FreeRADIUS 3.2, and Wazuh Manager 4.9.",
     architectureFlow: [
-      "Kali / Lab Endpoints",
-      "pfSense 2.9.0 Firewall",
-      "Ubuntu & Windows + Sysmon",
-      "Wazuh SIEM + ~/soc-forwarder",
-      "Dify API & Grafana Infinity"
+      "OpenLDAP (Read-Only)",
+      "Keycloak 26.0.7 (OIDC/PKCE)",
+      "WebAuthn / TOTP / OTP Bridge",
+      "SSO Apps & OpenVPN/RADIUS",
+      "Wazuh SIEM (Rules 100500–100549)"
     ],
     architectureCaption:
-      "Conceptual flow verified from lab documentation and screen recording (Screen Recording 2026-10-23). Automated scanners (SonarQube, Semgrep, Bandit, Gitleaks, OWASP Dependency-Check) map findings to OWASP Top 10 and SANS CWE in Grafana.",
+      "Enterprise IAM reference architecture documented in the MFA Implementation Report (submitted November 2026).",
     metrics: [
-      { value: "4+ VMs", label: "Ubuntu, Windows 10, Kali, pfSense 2.9.0" },
-      { value: "5 Scanners", label: "SonarQube, Semgrep, Bandit, Gitleaks, Dependency-Check" },
-      { value: "Live Feed", label: "Wazuh → ~/soc-forwarder → Dify API → Grafana" }
+      { value: "18 / 18", label: "Automated CI/CD verification checks passed (8m 5s)" },
+      { value: "9 s", label: "IR drill Time to Detect (Rule 100522)" },
+      { value: "136 s", label: "IR drill Time to Contain (sessions 2 → 0)" },
+      { value: "50 Rules", label: "Custom Wazuh decoders & rules (100500–100549)" }
     ],
     whatIBuilt: [
-      "Architected a multi-VM virtualised SOC lab in VMware Workstation Pro using custom virtual subnets to isolate lab infrastructure.",
-      "Configured pfSense 2.9.0 firewall and routing rules across virtual subnets (WAN/LAN segmentation) to control traffic flow and enable firewall monitoring.",
-      "Deployed a Wazuh SIEM manager and endpoint agents across Ubuntu Server and Windows virtual machines with Windows Sysmon telemetry forwarding.",
-      "Built an Ubuntu webhook forwarder (~/soc-forwarder) to receive Wazuh alerts, forward them to the Dify API for summarisation, and map payloads for Grafana Infinity dashboards alongside NetAlertX and pfSense blocked-traffic tables.",
-      "Integrated SonarQube, Semgrep, Bandit, Gitleaks, and OWASP Dependency-Check into an automated security scanning workflow mapped to OWASP Top 10 and SANS CWE categories."
+      "Audited the pre-MFA legacy baseline with scripts/assess_baseline.py, documenting 5 critical gaps (single-factor access, no lockout, cleartext LDAP binds, missing ppolicy, unmonitored legacy logins).",
+      "Engineered risk-tiered MFA in Keycloak 26.0.7 (OIDC + PKCE S256) with least-privilege read-only OpenLDAP bind: WebAuthn/FIDO2 (AAL3) for privileged roles, TOTP (AAL2) for general workforce, accessible SMS/Email OTP fallback, and 12 single-use recovery codes.",
+      "Built a custom Java SPI (mfa-bridge-authenticator) and Python FastAPI service (mfa-otp-bridge) with rate limiting (3/min, 10/hr per user), HMAC-hashed OTPs, and masked destination logs to prevent credential leakage.",
+      "Integrated OpenVPN 2.6 + FreeRADIUS 3.2 (rlm_rest) enforcing password + TOTP challenge-response for remote access.",
+      "Configured Wazuh Manager 4.9 custom decoders and 50 detection rules (100500–100549) plus automated GitHub Actions CI/CD verification and GDPR/HIPAA compliance documentation."
     ],
     whatITested:
-      "Simulated RDP brute-force activity from the Kali Linux VM using Hydra v9.7 inside the isolated lab network and verified live pfSense blocked-traffic logs (UDP/5355), NetAlertX device discovery, Wazuh alert forwarding (HTTP 200 webhook responses), and Grafana dashboard visualisation.",
+      "Ran 18 automated end-to-end verification checks in GitHub Actions (Run #4, commit 1b2cba3) covering LDAP bind, OIDC/PKCE, Email/SMS OTP replay rejection, TOTP + SSO step-up auth (/finance AAL2, /admin AAL3), WebAuthn, backup codes, FreeRADIUS/OpenVPN, and live Wazuh alerting. Also executed a simulated IR drill (credential stuffing → OTP bombing → OTP guessing) against j.doe.",
     securityConcepts: [
-      "Network Segmentation & Firewall Filtering",
-      "Centralised Logging & SIEM Ingestion",
-      "Endpoint Telemetry (Sysmon)",
-      "Security Monitoring & Alert Summarisation",
-      "Static Analysis (SAST), Secret Scanning & SCA",
-      "OWASP Top 10 & SANS CWE Mapping"
+      "Authentication vs. Authorization & Least Privilege",
+      "Risk-Tiered MFA (AAL1–AAL3) & Phishing Resistance",
+      "OIDC + PKCE (S256), HMAC-Hashed OTPs & Token Hygiene",
+      "RADIUS / OpenVPN Remote Access MFA",
+      "Custom SIEM Decoders, Rules & Automated Containment",
+      "GDPR (Art. 25/32/33) & HIPAA §164.312 Mapping"
     ],
     result:
-      "Established a working self-hosted lab unifying pfSense firewall monitoring, Wazuh/Sysmon telemetry, webhook-driven alert forwarding into Grafana, and automated DevSecOps scan visibility.",
-    whatILearned: "", // Add your personal reflections and troubleshooting lessons here.
+      "18/18 CI checks passed with archived SHA-256 evidence bundles. During the simulated IR drill, Wazuh raised Rule 100522 (OTP bombing) in 9 seconds and automated containment completed in 136 seconds (2 → 0 active sessions, account disabled, OTP channel locked). Rule 100523 (repeated MFA failures) did not fire because proactive rate limiting refused 4 of 6 rapid OTP requests before brute-force exhaustion.",
+    whatILearned:
+      "Takeaways documented in the after-action report: per-user OTP rate limits effectively cap SMS bombing and should be monitored (Rule 100521); fallback-tier recovery must include a directory password reset when credentials are leaked; and revoking Keycloak SSO sessions alone leaves app-level cookies valid until expiry unless OIDC back-channel logout is configured.",
     skillsDemonstrated: [
+      "Keycloak",
+      "OpenLDAP",
+      "WebAuthn / FIDO2",
+      "Java (SPI)",
+      "Python (FastAPI)",
+      "OpenVPN & FreeRADIUS",
       "Wazuh SIEM",
-      "Windows Sysmon",
-      "pfSense",
-      "Grafana",
-      "NetAlertX",
-      "VMware Workstation Pro",
-      "Kali Linux",
-      "Hydra",
-      "SonarQube",
-      "Semgrep",
-      "Bandit",
-      "Gitleaks",
-      "OWASP Dependency-Check"
+      "Docker Compose",
+      "GitHub Actions CI/CD"
     ],
     screenshots: [
       {
-        src: "assets/screenshots/soc-grafana-dashboard.png",
+        src: "assets/screenshots/mfa-ci-summary.png",
         caption:
-          "Grafana 'Network Security and AI Operations' dashboard showing NetAlertX inventory, Wazuh Alert Gauge (avg level 7 / max firedtimes 168), pfSense blocked UDP/5355 logs, and Dify AI alert summaries."
+          "GitHub Actions CI/CD Run #4 on farman868's repository (8m 5s total): Static checks + SPI compile, 10-container end-to-end lab verification, 18/18 checks passed."
       },
       {
-        src: "assets/screenshots/soc-wazuh-forwarder.png",
+        src: "assets/screenshots/mfa-verification-matrix.png",
         caption:
-          "Ubuntu VM running ~/soc-forwarder receiving alerts from Wazuh, forwarding to the Dify API, and formatting JSON selectors for Grafana Infinity."
+          "End-to-end verification matrix (checks 1–9): container health, LDAP bind, Keycloak OIDC/PKCE S256, Email/SMS OTP replay rejection, TOTP + SSO, WebAuthn AAL3."
       },
       {
-        src: "assets/screenshots/soc-pfsense-console.png",
+        src: "assets/screenshots/mfa-baseline-assessment.png",
         caption:
-          "pfSense 2.9.0-RELEASE firewall VM console managing WAN (em0) and LAN (em1) lab interfaces."
+          "Pre-MFA baseline security assessment (B1–B8) documenting legacy single-factor, lockout, cleartext LDAP, ppolicy, and monitoring gaps."
       },
       {
-        src: "assets/screenshots/soc-kali-hydra-sim.png",
+        src: "assets/screenshots/mfa-ir-drill-outcomes.png",
         caption:
-          "Kali Linux VM running a Hydra v9.7 RDP simulation inside the isolated VMware Workstation Pro lab."
+          "Simulated IR drill outcome checks (honestly noting Rule 100523 was prevented by upstream OTP rate limiting)."
+      },
+      {
+        src: "assets/screenshots/mfa-ir-drill-metrics.png",
+        caption:
+          "Quantitative IR drill metrics: 9s Time to Detect, 136s Time to Contain, 2 → 0 active sessions, 4/6/4 OTP requests refused by rate limiting."
       }
     ],
     links: {
-      github: "https://github.com/farman868/home-soc-wazuh-pfsense-lab",
-      linkedinPost: "https://www.linkedin.com/feed/update/urn:li:activity:7519413067089154048/",
-      demo: "https://drive.google.com/file/d/1a3oiIgfNwug6nGBdphf2eYylxWiGUAjw/view?usp=drivesdk",
+      github: "https://github.com/farman868/MFA-",
+      linkedinPost: "https://www.linkedin.com/feed/update/urn:li:activity:7532077915921084416/",
+      demo: "",
       docs: ""
     }
   },
   {
     id: "waf-safeline-dvwa",
-    title: "WAF Traffic Inspection & Attack Mitigation",
+    title: "SafeLine WAF Traffic Inspection, Hardening & Performance Testing",
     context: "Internship Project • Spinnaker Analytics LLC",
     badgeType: "badge-teal",
     year: "2026",
     categories: ["websec", "soc"],
-    domainsLabel: "Web Application Security • Traffic Inspection",
+    domainsLabel: "Application Security • TLS • PCI DSS Controls",
     summary:
-      "Deployed containerised SafeLine WAF v9.4.3 via Docker on Ubuntu 24.04 in front of isolated Apache2/DVWA, validated SQLi/XSS/SSRF/CSRF blocking, and benchmarked latency with ApacheBench.",
+      "Deployed containerised SafeLine WAF v9.4.3 via Docker on Ubuntu 24.04 with TLS isolation in front of Apache2/DVWA, tuned rate limits against false positives, validated SQLi/XSS/SSRF/CSRF blocking, and benchmarked latency with ApacheBench.",
     techTags: [
       "SafeLine WAF v9.4.3",
       "Docker",
       "Ubuntu Server 24.04",
+      "OpenSSL / TLS",
       "Apache2 & MySQL",
-      "DVWA",
       "Kali Linux",
       "ApacheBench",
       "OWASP Top 10"
@@ -168,11 +167,11 @@ const PROJECTS = [
       "Tested from a Kali Linux VM against DVWA: SQL Injection (?id=-1' OR '1'='1), XSS (?name=<script>alert(1)</script>), SSRF targeting AWS metadata (169.254.169.254), hybrid CSRF + XSS password change, custom deny-list enforcement on login.php, and ApacheBench load testing (ab -n 1000 -c 50). All attack vectors were mitigated with 403 Access Forbidden / dropped connections and logged in SafeLine.",
     securityConcepts: [
       "Web Application Firewall (WAF) Filtering",
-      "HTTP/HTTPS Reverse Proxy Isolation",
+      "HTTP/HTTPS Reverse Proxy & Defense-in-Depth Isolation",
       "OWASP Top 10 Mitigation (A01, A03, A10:2021)",
-      "Rate Limiting & False Positive Tuning",
+      "Rate Limiting & False Positive Tuning (Product Balance)",
       "PCI DSS Req. 6.6 / 6.4.2 Compensating Controls",
-      "Centralised Attack Logging & Benchmarking"
+      "Centralised Attack Logging & Performance Benchmarking"
     ],
     result:
       "Verified real-time blocking and logging of SQLi, XSS, SSRF, hybrid CSRF/XSS, and HTTP Flood traffic. ApacheBench confirmed 0 failed requests across 1,000 concurrent requests through the WAF proxy (143.84 req/sec vs. 2,572.19 req/sec direct baseline).",
@@ -229,107 +228,110 @@ const PROJECTS = [
     }
   },
   {
-    id: "enterprise-mfa",
-    title: "Enterprise Multi-Factor Authentication (MFA)",
-    context: "Internship Project • Spinnaker Analytics LLC",
-    badgeType: "badge-teal",
+    id: "unified-home-soc-devsecops",
+    title: "Unified Home SOC, AI Triage & Automated DevSecOps Lab",
+    context: "Self-Hosted Virtualized Lab",
+    badgeType: "badge-accent",
     year: "2026",
-    categories: ["iam", "soc"],
-    domainsLabel: "IAM • Zero-Trust MFA • SIEM Incident Response",
+    categories: ["devsecops", "soc"],
+    domainsLabel: "DevSecOps • AI-Assisted Triage • Network Security",
     summary:
-      "Risk-tiered enterprise MFA lab using OpenLDAP, Keycloak 26.0.7 (OIDC/PKCE), custom Java SPI, FastAPI OTP bridge, WebAuthn/FIDO2, OpenVPN/FreeRADIUS, and Wazuh SIEM (18/18 CI checks passed).",
+      "Multi-VM virtualised lab combining pfSense 2.9.0 segmentation, Wazuh SIEM, Windows Sysmon, NetAlertX, a webhook-driven Dify AI alert-summarisation pipeline into Grafana, and 5 automated SAST/SCA/secret scanners.",
     techTags: [
-      "Keycloak 26.0.7",
-      "OpenLDAP",
-      "WebAuthn / FIDO2",
-      "TOTP & Backup Codes",
-      "Java SPI & FastAPI",
-      "OpenVPN & FreeRADIUS",
-      "Wazuh SIEM 4.9",
-      "GitHub Actions CI/CD"
+      "VMware Workstation Pro",
+      "pfSense 2.9.0",
+      "Wazuh SIEM",
+      "Windows Sysmon",
+      "Dify AI API",
+      "Grafana",
+      "NetAlertX",
+      "Kali Linux & Hydra",
+      "SonarQube",
+      "Semgrep",
+      "Bandit",
+      "Gitleaks",
+      "OWASP Dependency-Check"
     ],
     challenge:
-      "Modernise a simulated enterprise's legacy single-factor authentication baseline (5 critical gaps identified across LDAP binds, missing lockout, and unmonitored logins) into a risk-tiered, accessible, SIEM-monitored MFA architecture mapped to GDPR and HIPAA.",
+      "Build a self-hosted virtual lab that models a monitored enterprise network—combining network segmentation, centralised endpoint/SIEM logging, AI-assisted alert summarisation, and automated application security scanning in one environment.",
     environment:
-      "Self-contained Docker Compose lab (also executed end-to-end in GitHub Actions CI) running OpenLDAP, Keycloak 26.0.7, PostgreSQL, custom Java SPI (mfa-bridge-authenticator), Python FastAPI OTP bridge, Mailpit, mock SMS gateway, corp-portal/hr-portal OIDC apps, OpenVPN 2.6 + FreeRADIUS 3.2, and Wazuh Manager 4.9.",
+      "Multi-VM lab hosted in VMware Workstation Pro with Ubuntu Server, Windows 10, Kali Linux, and pfSense 2.9.0 virtual machines isolated on custom virtual subnets.",
     architectureFlow: [
-      "OpenLDAP (Read-Only)",
-      "Keycloak 26.0.7 (OIDC/PKCE)",
-      "WebAuthn / TOTP / OTP Bridge",
-      "SSO Apps & OpenVPN/RADIUS",
-      "Wazuh SIEM (Rules 100500–100549)"
+      "Kali / Lab Endpoints",
+      "pfSense 2.9.0 Firewall",
+      "Ubuntu & Windows + Sysmon",
+      "Wazuh SIEM + ~/soc-forwarder",
+      "Dify API & Grafana Infinity"
     ],
     architectureCaption:
-      "Enterprise IAM reference architecture documented in the MFA Implementation Report (submitted November 2026).",
+      "Conceptual flow verified from lab documentation and screen recording (Screen Recording 2026-10-23). Automated scanners (SonarQube, Semgrep, Bandit, Gitleaks, OWASP Dependency-Check) map findings to OWASP Top 10 and SANS CWE in Grafana.",
     metrics: [
-      { value: "18 / 18", label: "Automated CI/CD verification checks passed (8m 5s)" },
-      { value: "9 s", label: "IR drill Time to Detect (Rule 100522)" },
-      { value: "136 s", label: "IR drill Time to Contain (sessions 2 → 0)" },
-      { value: "50 Rules", label: "Custom Wazuh decoders & rules (100500–100549)" }
+      { value: "4+ VMs", label: "Ubuntu, Windows 10, Kali, pfSense 2.9.0" },
+      { value: "5 Scanners", label: "SonarQube, Semgrep, Bandit, Gitleaks, Dependency-Check" },
+      { value: "AI Pipeline", label: "Wazuh → ~/soc-forwarder → Dify API → Grafana" }
     ],
     whatIBuilt: [
-      "Audited the pre-MFA legacy baseline with scripts/assess_baseline.py, documenting 5 critical gaps (single-factor access, no lockout, cleartext LDAP binds, missing ppolicy, unmonitored legacy logins).",
-      "Engineered risk-tiered MFA in Keycloak 26.0.7 (OIDC + PKCE S256): WebAuthn/FIDO2 (AAL3) for privileged roles, TOTP (AAL2) for general workforce, accessible SMS/Email OTP fallback, and 12 single-use recovery codes.",
-      "Built a custom Java SPI (mfa-bridge-authenticator) and Python FastAPI service (mfa-otp-bridge) with rate limiting (3/min, 10/hr per user), HMAC-hashed OTPs, and masked destination logs.",
-      "Integrated OpenVPN 2.6 + FreeRADIUS 3.2 (rlm_rest) enforcing password + TOTP challenge-response for remote access.",
-      "Configured Wazuh Manager 4.9 custom decoders and 50 detection rules (100500–100549) plus automated GitHub Actions CI/CD verification and GDPR/HIPAA compliance documentation."
+      "Architected a multi-VM virtualised security lab in VMware Workstation Pro using custom virtual subnets to isolate lab infrastructure.",
+      "Configured pfSense 2.9.0 firewall and routing rules across virtual subnets (WAN/LAN segmentation) to control traffic flow and enable firewall monitoring.",
+      "Deployed a Wazuh SIEM manager and endpoint agents across Ubuntu Server and Windows virtual machines with Windows Sysmon telemetry forwarding.",
+      "Built an Ubuntu webhook forwarder (~/soc-forwarder) to receive Wazuh alerts, forward them to the Dify AI API for automated summarisation, and map JSON payloads for Grafana Infinity dashboards alongside NetAlertX and pfSense blocked-traffic tables.",
+      "Integrated SonarQube, Semgrep, Bandit, Gitleaks, and OWASP Dependency-Check into an automated security scanning workflow mapped to OWASP Top 10 and SANS CWE categories."
     ],
     whatITested:
-      "Ran 18 automated end-to-end verification checks in GitHub Actions (Run #4, commit 1b2cba3) covering LDAP bind, OIDC/PKCE, Email/SMS OTP replay rejection, TOTP + SSO step-up auth (/finance AAL2, /admin AAL3), WebAuthn, backup codes, FreeRADIUS/OpenVPN, and live Wazuh alerting. Also executed a simulated IR drill (credential stuffing → OTP bombing → OTP guessing) against j.doe.",
+      "Simulated RDP brute-force activity from the Kali Linux VM using Hydra v9.7 inside the isolated lab network and verified live pfSense blocked-traffic logs (UDP/5355), NetAlertX device discovery, Wazuh alert forwarding (HTTP 200 webhook responses), and Grafana dashboard visualisation.",
     securityConcepts: [
-      "Risk-Tiered MFA (AAL1–AAL3) & Phishing Resistance",
-      "OIDC + PKCE (S256) & Single Sign-On",
-      "RADIUS / OpenVPN Remote Access MFA",
-      "Custom SIEM Decoders, Rules & Alert Triage",
-      "Automated Incident Containment & Session Revocation",
-      "GDPR (Art. 25/32/33) & HIPAA §164.312 Mapping"
+      "Network Segmentation & Firewall Filtering",
+      "Centralised Logging & SIEM Ingestion",
+      "Endpoint Telemetry (Sysmon)",
+      "AI-Assisted Alert Summarisation (Dify API)",
+      "Static Analysis (SAST), Secret Scanning & SCA",
+      "OWASP Top 10 & SANS CWE Risk Mapping"
     ],
     result:
-      "18/18 CI checks passed with archived SHA-256 evidence bundles. During the simulated IR drill, Wazuh raised Rule 100522 (OTP bombing) in 9 seconds and automated containment completed in 136 seconds (2 → 0 active sessions, account disabled, OTP channel locked). Rule 100523 (repeated MFA failures) did not fire because proactive rate limiting refused 4 of 6 rapid OTP requests before brute-force exhaustion.",
-    whatILearned:
-      "Takeaways documented in the after-action report: per-user OTP rate limits effectively cap SMS bombing and should be monitored (Rule 100521); fallback-tier recovery must include a directory password reset when credentials are leaked; and revoking Keycloak SSO sessions alone leaves app-level cookies valid until expiry unless OIDC back-channel logout is configured.",
+      "Established a working self-hosted lab unifying pfSense firewall monitoring, Wazuh/Sysmon telemetry, webhook-driven AI alert summarisation into Grafana, and automated DevSecOps scan visibility.",
+    whatILearned: "", // Add your personal reflections and troubleshooting lessons here.
     skillsDemonstrated: [
-      "Keycloak",
-      "OpenLDAP",
-      "WebAuthn / FIDO2",
-      "Java (SPI)",
-      "Python (FastAPI)",
-      "OpenVPN & FreeRADIUS",
       "Wazuh SIEM",
-      "Docker Compose",
-      "GitHub Actions CI/CD"
+      "Windows Sysmon",
+      "Dify AI API",
+      "pfSense",
+      "Grafana",
+      "NetAlertX",
+      "VMware Workstation Pro",
+      "Kali Linux",
+      "Hydra",
+      "SonarQube",
+      "Semgrep",
+      "Bandit",
+      "Gitleaks",
+      "OWASP Dependency-Check"
     ],
     screenshots: [
       {
-        src: "assets/screenshots/mfa-ci-summary.png",
+        src: "assets/screenshots/soc-grafana-dashboard.png",
         caption:
-          "GitHub Actions CI/CD Run #4 on farman868's repository (8m 5s total): Static checks + SPI compile, 10-container end-to-end lab verification, 18/18 checks passed."
+          "Grafana 'Network Security and AI Operations' dashboard showing NetAlertX inventory, Wazuh Alert Gauge (avg level 7 / max firedtimes 168), pfSense blocked UDP/5355 logs, and Dify AI alert summaries."
       },
       {
-        src: "assets/screenshots/mfa-verification-matrix.png",
+        src: "assets/screenshots/soc-wazuh-forwarder.png",
         caption:
-          "End-to-end verification matrix (checks 1–9): container health, LDAP bind, Keycloak OIDC/PKCE S256, Email/SMS OTP replay rejection, TOTP + SSO, WebAuthn AAL3."
+          "Ubuntu VM running ~/soc-forwarder receiving alerts from Wazuh, forwarding to the Dify API, and formatting JSON selectors for Grafana Infinity."
       },
       {
-        src: "assets/screenshots/mfa-baseline-assessment.png",
+        src: "assets/screenshots/soc-pfsense-console.png",
         caption:
-          "Pre-MFA baseline security assessment (B1–B8) documenting legacy single-factor, lockout, cleartext LDAP, ppolicy, and monitoring gaps."
+          "pfSense 2.9.0-RELEASE firewall VM console managing WAN (em0) and LAN (em1) lab interfaces."
       },
       {
-        src: "assets/screenshots/mfa-ir-drill-outcomes.png",
+        src: "assets/screenshots/soc-kali-hydra-sim.png",
         caption:
-          "Simulated IR drill outcome checks (honestly noting Rule 100523 was prevented by upstream OTP rate limiting)."
-      },
-      {
-        src: "assets/screenshots/mfa-ir-drill-metrics.png",
-        caption:
-          "Quantitative IR drill metrics: 9s Time to Detect, 136s Time to Contain, 2 → 0 active sessions, 4/6/4 OTP requests refused by rate limiting."
+          "Kali Linux VM running a Hydra v9.7 RDP simulation inside the isolated VMware Workstation Pro lab."
       }
     ],
     links: {
-      github: "https://github.com/farman868/MFA-",
-      linkedinPost: "https://www.linkedin.com/feed/update/urn:li:activity:7532077915921084416/",
-      demo: "",
+      github: "https://github.com/farman868/home-soc-wazuh-pfsense-lab",
+      linkedinPost: "https://www.linkedin.com/feed/update/urn:li:activity:7519413067089154048/",
+      demo: "https://drive.google.com/file/d/1a3oiIgfNwug6nGBdphf2eYylxWiGUAjw/view?usp=drivesdk",
       docs: ""
     }
   }
